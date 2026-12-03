@@ -1,0 +1,15 @@
+#!/user/bin/env python3
+# -*- coding: utf-8 -*-
+
+
+{% extends "base.html" %}
+
+{% load wagtailcore_tags wagtailimages_tags %}
+
+{% block body_class %}template-portfolio{% endblock %}
+
+{% block content %}
+    <h1>{{ page.title }}</h1>
+
+    {{ page.body }}
+{% endblock %}

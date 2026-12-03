@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags navigation_tags %}
+
+{% block body_class %}template-formpage template-formpage-landing{% endblock %}
+
+{% block content %}
+<div class="container">
+    <section class="contact-shell">
+        <div class="reading-surface landing-box">
+            <div class="landing-icon" aria-hidden="true">✓</div>
+            <h1 class="page-title">{{ page.title }}</h1>
+            {% if page.thank_you_text %}
+                <div class="prose richtext-content">{{ page.thank_you_text|richtext }}</div>
+            {% else %}
+                <p class="page-lead">感谢你的提交，我们已收到你的信息。</p>
+            {% endif %}
+            <div class="landing-actions">
+                {% get_site_root as site_root %}
+                <a class="btn-primary" href="{% pageurl site_root %}">返回首页</a>
+                <a class="btn-secondary" href="{% pageurl page %}">再次填写</a>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock content %}

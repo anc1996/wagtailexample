@@ -1,0 +1,19 @@
+{% load wagtailimages_tags %}
+{% if self.image %}
+    {% image self.image max-1600x1200 as full_img %}
+    <figure class="stream-figure">
+        <button type="button"
+                class="gallery-trigger stream-figure-trigger"
+                data-lightbox-group="stream-images"
+                data-lightbox-src="{{ full_img.url }}"
+                data-lightbox-caption="{{ self.caption|default:self.image.title }}"
+                aria-label="放大查看图片：{{ self.caption|default:self.image.title }}">
+            {% image self.image fill-960x540 loading="lazy" %}
+        </button>
+        {% if self.caption or self.attribution %}
+            <figcaption class="gallery-caption">
+                {% if self.caption %}{{ self.caption }}{% endif %}{% if self.caption and self.attribution %} · {% endif %}{% if self.attribution %}{{ self.attribution }}{% endif %}
+            </figcaption>
+        {% endif %}
+    </figure>
+{% endif %}

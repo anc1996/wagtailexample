@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags navigation_tags %}
+
+{% block title %}页面未找到{% endblock %}
+
+{% block body_class %}template-404{% endblock %}
+
+{% block content %}
+<div class="container">
+    <section class="reading-surface error-surface">
+        <p class="error-code tabular" aria-hidden="true">404</p>
+        <h1 class="page-title">页面未找到</h1>
+        <p class="page-lead">抱歉，你访问的页面可能已移动或不存在。可以返回首页继续浏览，或使用站内搜索查找内容。</p>
+        <div class="error-actions">
+            {% get_site_root as site_root %}
+            <a class="btn-primary" href="{% pageurl site_root %}">返回首页</a>
+            <a class="btn-secondary" href="{% url 'search' %}">前往搜索</a>
+        </div>
+    </section>
+</div>
+{% endblock %}

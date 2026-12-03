@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags %}
+
+{% block body_class %}template-blogtagindexpage{% endblock %}
+
+{% block content %}
+<div class="container">
+    <section class="search-shell">
+        <header class="section-header">
+            <h1 class="page-title">
+                {% if request.GET.tag %}
+                    标签：{{ request.GET.tag }}
+                {% else %}
+                    {{ page.title }}
+                {% endif %}
+            </h1>
+            {% if request.GET.tag %}
+                <p class="page-lead">已筛选包含「{{ request.GET.tag }}」标签的文章。</p>
+            {% endif %}
+        </header>
+
+        {% if blogpages %}
+            <div class="search-results">
+                {% for blogpage in blogpages %}
+                    <article class="search-result-card">
+                        <h2 class="search-result-title">
+                            <a href="{% pageurl blogpage %}">{{ blogpage.title }}</a>
+                        </h2>
+                        <p class="search-result-meta tabular">
+                            最后更新：{{ blogpage.latest_revision_created_at|date:"Y-m-d H:i" }}
+                        </p>
+                        {% if blogpage.intro %}
+                            <p class="search-result-snippet">{{ blogpage.intro }}</p>
+                        {% endif %}
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="reading-surface empty-state">
+                <p class="page-lead">未找到带有该标签的文章。</p>
+                <p class="empty-state-actions">
+                    <a class="btn-secondary" href="{% url 'search' %}">前往站内搜索</a>
+                </p>
+            </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% load wagtailcore_tags wagtailimages_tags %}
+<article class="portfolio-card">
+    {% if self.image %}
+        <div class="portfolio-card-media">
+            {% image self.image fill-720x480 loading="lazy" %}
+        </div>
+    {% endif %}
+    <div class="portfolio-card-body">
+        <h3 class="portfolio-card-title">{{ self.heading }}</h3>
+        <div class="prose richtext-content">{{ self.text|richtext }}</div>
+    </div>
+</article>

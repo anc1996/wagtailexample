@@ -1,0 +1,7 @@
+{% load wagtailcore_tags %}
+
+{% if footer_text %}
+    <div class="footer-richtext">
+        {{ footer_text|richtext }}
+    </div>
+{% endif %}

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags wagtailimages_tags %}
+
+{% block body_class %}template-blogindexpage{% endblock %}
+
+{% block content %}
+<div class="container">
+    <header class="section-header">
+        <h1 class="page-title">{{ page.title }}</h1>
+        {% if page.intro %}
+            <div class="prose-intro richtext-content">
+                {{ page.intro|richtext }}
+            </div>
+        {% endif %}
+    </header>
+
+    {% if blogpages %}
+        <section class="article-grid" aria-label="文章列表">
+            {% for post in blogpages %}
+                {% with post=post.specific %}
+                    <article class="article-card">
+                        <a class="article-card-media{% if not post.main_image %} article-card-media--fallback{% endif %}" href="{% pageurl post %}" tabindex="-1" aria-hidden="true">
+                            {% with post.main_image as main_image %}
+                                {% if main_image %}
+                                    {% image main_image fill-640x480 loading="lazy" %}
+                                {% else %}
+                                    <svg class="card-fallback-svg" viewBox="0 0 320 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="presentation">
+                                        <rect width="320" height="240" fill="currentColor" opacity="0.06"/>
+                                        <circle cx="240" cy="68" r="64" stroke="currentColor" stroke-width="1.5" opacity="0.22"/>
+                                        <circle cx="96" cy="184" r="88" stroke="currentColor" stroke-width="1.5" opacity="0.16"/>
+                                        <path d="M56 156C106 116 164 136 264 84" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.32"/>
+                                    </svg>
+                                {% endif %}
+                            {% endwith %}
+                        </a>
+
+                        <div class="article-card-body">
+                            <p class="article-meta tabular">
+                                {% if post.date %}
+                                    <time datetime="{{ post.date|date:'Y-m-d' }}">{{ post.date|date:"Y-m-d" }}</time>
+                                {% endif %}
+                                {% with authors=post.authors.all %}
+                                    {% if authors %}
+                                        <span aria-hidden="true"> · </span>
+                                        <span>{% for author in authors %}{{ author.name }}{% if not forloop.last %}、{% endif %}{% endfor %}</span>
+                                    {% endif %}
+                                {% endwith %}
+                            </p>
+
+                            <h2 class="article-card-title">
+                                <a href="{% pageurl post %}">{{ post.title }}</a>
+                            </h2>
+
+                            {% if post.intro %}
+                                <p class="article-card-excerpt">{{ post.intro }}</p>
+                            {% endif %}
+
+                            <a class="read-link" href="{% pageurl post %}">
+                                <span>阅读全文</span>
+                                <span aria-hidden="true">→</span>
+                            </a>
+                        </div>
+                    </article>
+                {% endwith %}
+            {% endfor %}
+        </section>
+    {% else %}
+        <div class="reading-surface empty-state">
+            <p class="page-lead">当前栏目暂无已发布文章。</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

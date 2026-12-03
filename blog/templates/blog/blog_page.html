@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags wagtailimages_tags %}
+
+{% block body_class %}template-blogpage{% endblock %}
+
+{% block content %}
+<div class="container">
+    <article class="post-shell reading-surface">
+        <header class="post-header">
+            <h1 class="page-title">{{ page.title }}</h1>
+
+            <div class="post-meta-row">
+                {% if page.date %}
+                    <time class="aux-text tabular" datetime="{{ page.date|date:'Y-m-d' }}">发布于 {{ page.date|date:"Y年n月j日" }}</time>
+                {% endif %}
+
+                {% with authors=page.authors.all %}
+                    {% if authors %}
+                        <ul class="author-strip" aria-label="作者">
+                            {% for author in authors %}
+                                <li class="author-item">
+                                    {% if author.author_image %}
+                                        {% image author.author_image fill-96x96 class="author-avatar" loading="lazy" %}
+                                    {% else %}
+                                        <span class="author-avatar author-avatar--initials" aria-hidden="true">{{ author.name|slice:":1" }}</span>
+                                    {% endif %}
+                                    <span>{{ author.name }}</span>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                {% endwith %}
+            </div>
+        </header>
+
+        {% if page.intro %}
+            <p class="post-intro-quote">{{ page.intro }}</p>
+        {% endif %}
+
+        {% if page.body %}
+            <div class="prose richtext-content">
+                {{ page.body|richtext }}
+            </div>
+        {% endif %}
+
+        {% with gallery_items=page.gallery_images.all %}
+            {% if gallery_items %}
+                <section class="post-gallery-section" aria-label="文章图集">
+                    <h2 class="gallery-heading">文章图集</h2>
+                    <div class="post-gallery">
+                        {% for item in gallery_items %}
+                            {% image item.image max-1600x1200 as full_img %}
+                            <figure class="gallery-item">
+                                <button type="button"
+                                        class="gallery-trigger"
+                                        data-lightbox-group="post-gallery"
+                                        data-lightbox-src="{{ full_img.url }}"
+                                        data-lightbox-caption="{{ item.caption|default:item.image.title }}"
+                                        aria-label="放大查看图片：{{ item.caption|default:item.image.title }}">
+                                    {% image item.image fill-640x480 loading="lazy" %}
+                                </button>
+                                {% if item.caption %}
+                                    <figcaption class="gallery-caption">{{ item.caption }}</figcaption>
+                                {% endif %}
+                            </figure>
+                        {% endfor %}
+                    </div>
+                </section>
+            {% endif %}
+        {% endwith %}
+
+        <footer class="post-footer-nav">
+            <div class="tag-links-wrap">
+                {% with tags=page.tags.all %}
+                    {% if tags %}
+                        {% slugurl 'tags' as tags_url %}
+                        <div class="tag-links" aria-label="文章标签">
+                            {% for tag in tags %}
+                                <a class="tag-link-btn" href="{% if tags_url %}{{ tags_url }}?tag={{ tag|urlencode }}{% else %}{% url 'search' %}?query={{ tag|urlencode }}{% endif %}"># {{ tag }}</a>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
+            </div>
+
+            <a class="btn-secondary" href="{{ page.get_parent.url }}">
+                <span aria-hidden="true">←</span>
+                <span>返回{{ page.get_parent.title }}</span>
+            </a>
+        </footer>
+    </article>
+</div>
+{% endblock %}

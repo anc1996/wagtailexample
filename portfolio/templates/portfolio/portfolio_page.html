@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags wagtailimages_tags %}
+
+{% block body_class %}template-portfolio{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="portfolio-shell">
+        <header class="section-header">
+            <h1 class="page-title">{{ page.title }}</h1>
+        </header>
+
+        <div class="portfolio-stream">
+            {{ page.body }}
+        </div>
+    </div>
+</div>
+{% endblock %}

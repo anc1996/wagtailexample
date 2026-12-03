@@ -1,0 +1,75 @@
+{% load wagtailcore_tags navigation_tags wagtailuserbar %}
+
+{% get_site_root as site_root %}
+{% pageurl site_root as site_root_url %}
+
+<a href="#main" class="skip-link">跳至主要内容</a>
+
+<header class="site-header" id="site-header">
+    <div class="header-inner">
+        <a href="{{ site_root_url }}" class="brand-link">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span>{{ site_root.title|default:"Tech Decode" }}</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="主导航">
+            <a href="{{ site_root_url }}"
+               class="nav-link"
+               data-nav-href="{{ site_root_url }}"
+               {% if request.path == site_root_url %}aria-current="page"{% endif %}>首页</a>
+            {% for menuitem in site_root.get_children.live.in_menu %}
+                {% pageurl menuitem as menu_url %}
+                <a href="{{ menu_url }}"
+                   class="nav-link"
+                   data-nav-href="{{ menu_url }}"
+                   {% if page and page.pk == menuitem.pk %}aria-current="page"{% endif %}>{{ menuitem.title }}</a>
+            {% endfor %}
+            <a href="{% url 'search' %}"
+               class="nav-link nav-link--search"
+               data-nav-href="{% url 'search' %}"
+               {% if request.path == '/search/' %}aria-current="page"{% endif %}>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <span>搜索</span>
+            </a>
+        </nav>
+
+        <div class="header-actions">
+            <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换深浅色主题" aria-pressed="false">
+                <span class="theme-toggle-icon" aria-hidden="true">◐</span>
+                <span class="theme-toggle-label">深色</span>
+            </button>
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-label="打开导航菜单" aria-controls="mobile-drawer" aria-expanded="false">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+                <span>菜单</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop" hidden></div>
+<aside class="mobile-drawer" id="mobile-drawer" aria-label="移动端导航" aria-hidden="true">
+    <div class="drawer-header">
+        <span class="drawer-title">{{ site_root.title|default:"Tech Decode" }}</span>
+        <button type="button" class="drawer-close" id="drawer-close" aria-label="关闭导航菜单">×</button>
+    </div>
+    <nav class="mobile-nav" aria-label="移动端主导航">
+        <a href="{{ site_root_url }}"
+           class="mobile-nav-link"
+           data-nav-href="{{ site_root_url }}"
+           {% if request.path == site_root_url %}aria-current="page"{% endif %}>首页</a>
+        {% for menuitem in site_root.get_children.live.in_menu %}
+            {% pageurl menuitem as menu_url %}
+            <a href="{{ menu_url }}"
+               class="mobile-nav-link"
+               data-nav-href="{{ menu_url }}"
+               {% if page and page.pk == menuitem.pk %}aria-current="page"{% endif %}>{{ menuitem.title }}</a>
+        {% endfor %}
+        <a href="{% url 'search' %}"
+           class="mobile-nav-link"
+           data-nav-href="{% url 'search' %}"
+           {% if request.path == '/search/' %}aria-current="page"{% endif %}>站内搜索</a>
+    </nav>
+</aside>
+
+{# WagtailUserBar：右下角浮动工具栏，避免与顶部主题切换按钮重叠，仅对登录管理员显示 #}
+{% wagtailuserbar "bottom-right" %}

@@ -1,0 +1,2275 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tech Decode — 深林雅集 · Botanical Forest Atelier</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%231B5E4A'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F3F6F3;
+      --surface: #E7EEE8;
+      --surface-elevated: #FFFFFF;
+      --ink: #14231E;
+      --ink-muted: #4A6158;
+      --accent: #1B5E4A;
+      --accent-hover: #144838;
+      --accent-ink: #FFFFFF;
+      --accent-soft: #E1EDE7;
+      --border: #D3DFD6;
+      --header-glass: rgba(243, 246, 243, 0.86);
+      --shadow-soft: 0 12px 32px rgba(20, 35, 30, 0.06);
+      --shadow-hover: 0 18px 40px rgba(20, 35, 30, 0.10);
+      --danger: #A63333;
+      --font-sans: "Plus Jakarta Sans", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-xl: 20px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur: 210ms;
+      --max-w: 1120px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0D1714;
+      --surface: #14241F;
+      --surface-elevated: #172A24;
+      --ink: #ECF3EE;
+      --ink-muted: #98B0A5;
+      --accent: #4FD1A5;
+      --accent-hover: #3BB88E;
+      --accent-ink: #081C15;
+      --accent-soft: #1B352D;
+      --border: #243A32;
+      --header-glass: rgba(13, 23, 20, 0.86);
+      --shadow-soft: 0 14px 36px rgba(0, 0, 0, 0.32);
+      --shadow-hover: 0 20px 44px rgba(0, 0, 0, 0.44);
+      --danger: #F28B82;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: var(--font-sans);
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      color: var(--ink);
+      background-color: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 4px;
+      transition: color var(--dur) var(--ease), opacity var(--dur) var(--ease);
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    code {
+      font-size: 0.9375em;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -100px;
+      z-index: 200;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: top var(--dur) var(--ease);
+    }
+
+    .skip-link:focus {
+      top: 14px;
+    }
+
+    /* Header & Single-row Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: transparent;
+      border-bottom: 1px solid transparent;
+      transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), backdrop-filter var(--dur) var(--ease);
+    }
+
+    .site-header.is-scrolled {
+      background-color: var(--header-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom-color: var(--border);
+    }
+
+    .header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.4375rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-link:hover {
+      color: var(--accent);
+    }
+
+    .brand-mark {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: nowrap;
+    }
+
+    .nav-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+    }
+
+    .nav-btn:hover {
+      color: var(--ink);
+      background-color: var(--surface);
+    }
+
+    .nav-btn[aria-current="page"] {
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle,
+    .menu-toggle {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-elevated);
+      color: var(--ink);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+    }
+
+    .theme-toggle:hover,
+    .menu-toggle:hover {
+      background-color: var(--surface);
+      border-color: var(--accent);
+    }
+
+    .menu-toggle {
+      display: none;
+      padding: 0 12px;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background-color: rgba(13, 23, 20, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur) var(--ease);
+    }
+
+    .mobile-drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(300px, 84vw);
+      z-index: 160;
+      background-color: var(--surface-elevated);
+      border-left: 1px solid var(--border);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transform: translateX(100%);
+      transition: transform var(--dur) var(--ease);
+    }
+
+    .mobile-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-title {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .drawer-close {
+      appearance: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 1.125rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-nav-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+    }
+
+    .mobile-nav-btn:hover {
+      background-color: var(--surface);
+    }
+
+    .mobile-nav-btn[aria-current="page"] {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Main Container & Views */
+    main {
+      flex: 1;
+      width: 100%;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.is-active {
+      display: block;
+      animation: panelFade var(--dur) var(--ease);
+    }
+
+    @keyframes panelFade {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Shared Typography (strict 3-tier reading scale: heading 1.5rem, body 1.0625rem, auxiliary 0.875rem) */
+    .page-title {
+      margin: 0 0 18px;
+      font-size: clamp(2rem, 4.4vw, 3.125rem);
+      line-height: 1.16;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .page-lead {
+      margin: 0;
+      max-width: 62ch;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      color: var(--ink-muted);
+    }
+
+    .reading-surface {
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: clamp(24px, 4vw, 52px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0 auto;
+    }
+
+    .prose h2 {
+      margin: 34px 0 14px;
+      font-size: 1.5rem;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .prose h2:first-child {
+      margin-top: 0;
+    }
+
+    .prose h3 {
+      margin: 28px 0 10px;
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .prose p,
+    .prose li {
+      font-size: 1.0625rem;
+      line-height: 1.8;
+      color: var(--ink);
+      margin: 0 0 16px;
+    }
+
+    .prose ul {
+      margin: 0 0 20px;
+      padding-left: 22px;
+    }
+
+    .prose li {
+      margin-bottom: 10px;
+    }
+
+    .prose strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .aux-text {
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+
+    /* Primary & Secondary Buttons */
+    .btn-primary {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      color: var(--accent-ink);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-elevated);
+      color: var(--ink);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* VIEW 1: HOME (Atmospheric Full-Width Hero Stage + Rich Article) */
+    .hero-stage {
+      text-align: center;
+      padding: 20px 0 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-stage .page-title {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      margin-bottom: 18px;
+    }
+
+    .hero-stage .page-lead {
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .hero-actions {
+      margin-bottom: 40px;
+    }
+
+    .hero-canvas {
+      width: min(100%, 820px);
+      margin: 0 auto;
+      padding: 14px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-canvas img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+    }
+
+    .home-article {
+      margin-top: 20px;
+    }
+
+    /* VIEW 2: BLOG INDEX */
+    .section-header {
+      margin-bottom: 36px;
+    }
+
+    .section-header .prose-intro {
+      max-width: 65ch;
+      margin-top: 16px;
+    }
+
+    .section-header .prose-intro p {
+      margin: 0 0 12px;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      color: var(--ink-muted);
+    }
+
+    .article-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .article-card {
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
+    }
+
+    .article-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent);
+    }
+
+    .article-card-media {
+      aspect-ratio: 4 / 3;
+      background-color: var(--surface);
+      overflow: hidden;
+    }
+
+    .article-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--dur) var(--ease);
+    }
+
+    .article-card:hover .article-card-media img {
+      transform: scale(1.03);
+    }
+
+    .article-card-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .article-meta {
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      margin: 0 0 10px;
+    }
+
+    .article-card-title {
+      margin: 0 0 12px;
+      font-size: 1.375rem;
+      line-height: 1.3;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .article-card-excerpt {
+      margin: 0 0 20px;
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      color: var(--ink-muted);
+      flex: 1;
+    }
+
+    .read-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      align-self: flex-start;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    /* VIEW 3: ARTICLE DETAIL */
+    .post-shell {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .post-header {
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .post-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px 28px;
+      margin-top: 16px;
+    }
+
+    .author-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .author-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .author-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+    }
+
+    .post-intro-quote {
+      margin: 0 0 28px;
+      padding: 4px 0 4px 20px;
+      border-left: 3px solid var(--accent);
+      font-size: 1.0625rem;
+      line-height: 1.8;
+      color: var(--ink-muted);
+    }
+
+    .post-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin: 34px 0;
+    }
+
+    .gallery-item {
+      margin: 0;
+    }
+
+    .gallery-trigger {
+      appearance: none;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: var(--surface);
+      cursor: zoom-in;
+      transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+    }
+
+    .gallery-trigger:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .gallery-trigger img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .gallery-caption {
+      margin-top: 8px;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    .post-footer-nav {
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .tag-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tag-link-btn {
+      appearance: none;
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+    }
+
+    .tag-link-btn:hover {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* VIEW 4: PORTFOLIO */
+    .portfolio-section {
+      margin-top: 44px;
+    }
+
+    .portfolio-section-title {
+      margin: 0 0 20px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .experience-card {
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .experience-role {
+      margin: 0 0 8px;
+      font-size: 1.375rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .experience-meta {
+      margin: 0 0 16px;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    .experience-desc {
+      margin: 0;
+      max-width: 65ch;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      color: var(--ink);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 36px;
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+    }
+
+    .skill-row {
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skill-name {
+      margin: 0 0 6px;
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .skill-detail {
+      margin: 0;
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      color: var(--ink-muted);
+    }
+
+    /* VIEW 5: CONTACT FORM */
+    .contact-shell {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .form-field {
+      margin-bottom: 22px;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .form-helptext {
+      margin: 0 0 8px;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--ink);
+      font-size: 1rem;
+      line-height: 1.6;
+      transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: var(--surface-elevated);
+    }
+
+    .form-input[aria-invalid="true"],
+    .form-textarea[aria-invalid="true"] {
+      border-color: var(--danger);
+    }
+
+    .form-error {
+      margin: 6px 0 0;
+      font-size: 0.875rem;
+      color: var(--danger);
+      display: none;
+    }
+
+    .form-error.is-visible {
+      display: block;
+    }
+
+    .landing-box {
+      max-width: 65ch;
+    }
+
+    .landing-title {
+      margin: 0 0 16px;
+      font-size: 1.5rem;
+      line-height: 1.35;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .landing-summary {
+      margin: 22px 0 28px;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      color: var(--ink);
+    }
+
+    /* VIEW 6: SEARCH */
+    .search-shell {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .search-bar-wrap {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin: 24px 0 16px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background-color: var(--surface-elevated);
+      color: var(--ink);
+      font-size: 1.0625rem;
+      transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .search-status {
+      margin: 0 0 18px;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    .search-results {
+      display: grid;
+      gap: 16px;
+    }
+
+    .search-result-card {
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+    }
+
+    .search-result-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .search-result-title {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .search-result-meta {
+      margin: 0 0 8px;
+      font-size: 0.875rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .search-result-snippet {
+      margin: 0;
+      max-width: 65ch;
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      color: var(--ink-muted);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background-color: rgba(10, 18, 15, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.is-open {
+      display: flex;
+      animation: panelFade 190ms var(--ease);
+    }
+
+    .lightbox-dialog {
+      position: relative;
+      max-width: 880px;
+      width: 100%;
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-hover);
+    }
+
+    .lightbox-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .lightbox-counter {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .lightbox-close {
+      appearance: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: 1.125rem;
+      cursor: pointer;
+    }
+
+    .lightbox-figure {
+      margin: 0;
+      background-color: var(--surface);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .lightbox-figure img {
+      width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+
+    .lightbox-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .lightbox-caption {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .lightbox-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 36px 24px;
+    }
+
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 28px;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-note {
+      margin-left: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: var(--ink);
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .article-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-inner {
+        padding: 14px 18px;
+      }
+
+      .desktop-nav {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .container {
+        padding: 24px 18px 64px;
+      }
+
+      .article-grid,
+      .post-gallery,
+      .skills-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .search-bar-wrap {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .lightbox-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer-note {
+        display: block;
+        margin-left: 0;
+        margin-top: 6px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">跳至主要内容</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#home" class="brand-link" data-go-view="home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Tech Decode</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="主导航">
+        <button type="button" class="nav-btn" data-view-target="home" aria-current="page">首页</button>
+        <button type="button" class="nav-btn" data-view-target="blog">音乐</button>
+        <button type="button" class="nav-btn" data-view-target="post">文章详情</button>
+        <button type="button" class="nav-btn" data-view-target="portfolio">作品集</button>
+        <button type="button" class="nav-btn" data-view-target="contact">联系</button>
+        <button type="button" class="nav-btn" data-view-target="search">搜索</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换明暗主题">
+          <span id="themeIcon" aria-hidden="true">☾</span>
+          <span id="themeLabel">深色</span>
+        </button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="打开导航菜单">
+          菜单
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="移动端导航" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="drawer-title">Tech Decode</span>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="关闭导航菜单">×</button>
+    </div>
+    <button type="button" class="mobile-nav-btn" data-view-target="home" aria-current="page">首页</button>
+    <button type="button" class="mobile-nav-btn" data-view-target="blog">音乐</button>
+    <button type="button" class="mobile-nav-btn" data-view-target="post">文章详情</button>
+    <button type="button" class="mobile-nav-btn" data-view-target="portfolio">作品集</button>
+    <button type="button" class="mobile-nav-btn" data-view-target="contact">联系</button>
+    <button type="button" class="mobile-nav-btn" data-view-target="search">搜索</button>
+  </aside>
+
+  <main id="main" tabindex="-1">
+    <div class="container">
+      <!-- 1. 首页 (home) -->
+      <section class="view-panel is-active" data-view="home" aria-label="首页">
+        <div class="hero-stage">
+          <h1 class="page-title">Tech Decode</h1>
+          <p class="page-lead">在技术演进与声音美学之间，用清晰易懂的文字记录前沿科技思考。</p>
+          <div class="hero-actions">
+            <button type="button" class="btn-primary" data-go-view="blog">探索「音乐」专栏</button>
+          </div>
+          <div class="hero-canvas">
+            <img
+              src="http://192.168.20.5:9000/wagtailexample-media/images/PingMuJieTu_2025-04-01_112253.2e16d0ba.fill-480x320.png"
+              alt="Tech Decode 主页视觉展示图"
+              width="480"
+              height="320"
+              data-fallback-label="Tech Decode 主视觉"
+            />
+          </div>
+        </div>
+
+        <article class="reading-surface home-article">
+          <div class="prose">
+            <h2>云计算入门：什么是AWS，它如何改变了世界？</h2>
+
+            <h3>引言</h3>
+            <p>在过去二十年里，互联网软件构建和交付的方式发生了根本性的变化。过去企业启动一个线上项目，往往需要采购物理服务器、租赁机房空间、配置网络布线并投入专职人员维护硬件；而今天，只需要几分钟就能在全球任意区域启动成百上千台计算节点。支撑这场效率革命的核心底座，正是云计算与亚马逊云科技（AWS）。</p>
+
+            <h3>什么是云计算？</h3>
+            <p>云计算是指通过互联网按需获取计算能力、数据库存储、应用程序及其他 IT 资源，并按照实际使用量计费的技术模式。相比一次性投入高昂成本的自建机房，云计算把基础设施转化为像水电一样随时取用的公共资源：</p>
+            <ul>
+              <li><strong>按需自助服务：</strong>开发者无需漫长的硬件采购周期，随时通过控制台或 API 申请计算与存储资源。</li>
+              <li><strong>弹性伸缩能力：</strong>当业务访问量在促销或热点事件期间骤增时，系统能够自动扩容；高峰过后又能迅速释放闲置算力，避免资源浪费。</li>
+              <li><strong>按量付费机制：</strong>从重资产的前期固定投资转向轻资产的运营支出，让初创团队也能拥有与大型企业同等级别的技术底座。</li>
+            </ul>
+
+            <h3>什么是 AWS？</h3>
+            <p>AWS（Amazon Web Services）于 2006 年正式对外开放核心基础服务，是全球最早、生态也最成熟的云计算平台之一。它最初源自亚马逊为了解决自身庞大电商业务扩展难题而沉淀下的内部架构能力，随后逐步演变为面向全行业开放的云服务体系。</p>
+            <p>从弹性计算（EC2）、对象存储（S3）、托管数据库（RDS）到无服务器计算（Lambda）和容器编排，AWS 提供了超过两百项全功能服务，覆盖全球多个地理区域与可用区，帮助团队将精力集中在产品逻辑本身，而非底层机器运维。</p>
+
+            <h3>AWS 如何改变了世界？</h3>
+            <p>云计算的普及彻底改写了数字经济的创业门槛与协作边界。以往需要数百万美元启动资金才能搭建的在线服务，如今个人开发者或小型工作室在几天之内就能完成原型上线并服务全球用户。</p>
+            <ul>
+              <li><strong>加速创新试错：</strong>团队可以用极低成本验证新想法，失败时随时关停资源，成功时即刻向全球扩展。</li>
+              <li><strong>重塑企业级架构：</strong>流媒体平台、在线教育、协同办公与人工智能实验室都借助云端分布式存储与高并发计算实现跨地域低延迟访问。</li>
+              <li><strong>推动开源与自动化文化：</strong>基础设施即代码（IaC）、持续集成与容器化部署成为工程常态，进一步解放了研发生产力。</li>
+            </ul>
+
+            <h3>总结</h3>
+            <p>AWS 不仅是一套云端服务器与工具集合，更代表了一种全新的工程思维：把复杂的底层基础设施抽象为可靠、弹性、可编程的服务。理解云计算与 AWS 的演进逻辑，有助于我们更清晰地把握现代 Web 应用、数据存储与分布式系统的设计起点。</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- 2. 博客列表 (blog) -->
+      <section class="view-panel" data-view="blog" aria-label="音乐专栏">
+        <div class="section-header">
+          <h1 class="page-title">音乐</h1>
+          <div class="prose-intro">
+            <p>音乐是通过声音与时间编织而成的表达艺术。无论是细腻的情感共鸣，还是严谨的声学结构，背后都离不开五个相互交织的基础维度：<strong>旋律</strong>、<strong>节奏</strong>、<strong>和声</strong>、<strong>音色</strong>与<strong>结构</strong>。</p>
+            <p>旋律勾勒出乐曲可被记住的线条，节奏赋予时间律动与呼吸，和声拓展出纵向的色彩与张力，音色让不同乐器与人声各具辨识度，而结构则将零散的灵感组织成有起承转合的完整篇章。</p>
+          </div>
+        </div>
+
+        <div class="article-grid">
+          <article class="article-card" data-open-post="melody" tabindex="0" role="button" aria-label="阅读文章：旋律">
+            <div class="article-card-media">
+              <img
+                src="http://192.168.20.5:9000/wagtailexample-media/images/PingMuJieTu_2025-04-01_094111.2e16d0ba.fill-320x240.png"
+                alt="《旋律》文章封面图"
+                width="320"
+                height="240"
+                data-fallback-label="旋律封面"
+              />
+            </div>
+            <div class="article-card-body">
+              <p class="article-meta tabular">2025-04-01 · 作者：巴金、鲁迅</p>
+              <h2 class="article-card-title">旋律</h2>
+              <p class="article-card-excerpt">一系列按照一定节奏和音高排列的音符，构成音乐的“线条”。</p>
+              <span class="read-link">阅读全文 →</span>
+            </div>
+          </article>
+
+          <article class="article-card" data-open-post="rhythm" tabindex="0" role="button" aria-label="阅读文章：节奏">
+            <div class="article-card-media">
+              <img
+                src="http://192.168.20.5:9000/wagtailexample-media/images/PingMuJieTu_2025-04-01_101831.2e16d0ba.fill-320x240.png"
+                alt="《节奏》文章封面图"
+                width="320"
+                height="240"
+                data-fallback-label="节奏封面"
+              />
+            </div>
+            <div class="article-card-body">
+              <p class="article-meta tabular">2025-03-31 · 作者：巴金</p>
+              <h2 class="article-card-title">节奏</h2>
+              <p class="article-card-excerpt">在音乐中，节奏不仅仅是“有规律的节拍”，它是一个复杂而多维的概念，是音乐组织时间的方式，也是表达音乐情感和创造律动感的关键。</p>
+              <span class="read-link">阅读全文 →</span>
+            </div>
+          </article>
+
+          <article class="article-card" data-open-post="harmony" tabindex="0" role="button" aria-label="阅读文章：和声">
+            <div class="article-card-media">
+              <img
+                src="http://192.168.20.5:9000/wagtailexample-media/images/PingMuJieTu_2025-03-30_233710.width-800.png"
+                alt="《和声》文章封面图"
+                width="800"
+                height="520"
+                data-fallback-label="和声封面"
+              />
+            </div>
+            <div class="article-card-body">
+              <p class="article-meta tabular">2025-04-01</p>
+              <h2 class="article-card-title">和声</h2>
+              <p class="article-card-excerpt">和声是指两个或多个音符同时发声时，产生的音响效果，赋予音乐色彩、深度和情感。</p>
+              <span class="read-link">阅读全文 →</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. 文章详情 (post) -->
+      <section class="view-panel" data-view="post" aria-label="文章详情">
+        <div class="post-shell">
+          <article class="reading-surface" id="postContainer"></article>
+        </div>
+      </section>
+
+      <!-- 4. 作品集 (portfolio) -->
+      <section class="view-panel" data-view="portfolio" aria-label="作品集">
+        <div class="section-header">
+          <h1 class="page-title">Wagtail Developer</h1>
+          <p class="page-lead">专注于 Python、Django 与 Wagtail CMS 内容架构设计，兼顾清晰的编辑后台体验与稳健的现代前端表现。</p>
+        </div>
+
+        <section class="portfolio-section" aria-labelledby="expHeading">
+          <h2 class="portfolio-section-title" id="expHeading">工作经历</h2>
+          <div class="experience-card">
+            <h3 class="experience-role">Wagtail developer at Birdwatchers Inc</h3>
+            <p class="experience-meta tabular">United Kingdom · Jan 2022 – Nov 2023</p>
+            <p class="experience-desc">负责内容模型与 StreamField 模块体系构建，设计可复用的图文区块（CardBlock、CaptionedImageBlock、FeaturedPostsBlock）与多语言编辑流程，优化图片自动裁切与静态资源缓存，显著提升编辑发布效率与页面可访问性。</p>
+          </div>
+        </section>
+
+        <section class="portfolio-section" aria-labelledby="skillsHeading">
+          <h2 class="portfolio-section-title" id="skillsHeading">核心技能</h2>
+          <div class="skills-grid">
+            <div class="skill-row">
+              <h3 class="skill-name">Wagtail &amp; Django 架构</h3>
+              <p class="skill-detail">自定义 Page 模型、StreamField 块设计、Snippets 管理与多站点路由。</p>
+            </div>
+            <div class="skill-row">
+              <h3 class="skill-name">前端工程与可访问性</h3>
+              <p class="skill-detail">语义化 HTML、响应式布局、WCAG 对比度规范与零依赖交互实现。</p>
+            </div>
+            <div class="skill-row">
+              <h3 class="skill-name">媒体存储与云部署</h3>
+              <p class="skill-detail">S3 / RustFS 对象存储集成、图片衍生规格优化与容器化部署。</p>
+            </div>
+            <div class="skill-row">
+              <h3 class="skill-name">搜索与内容治理</h3>
+              <p class="skill-detail">站内全文检索索引配置、标签体系梳理与表单工作流定制。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="portfolio-section" aria-labelledby="featuredHeading">
+          <h2 class="portfolio-section-title" id="featuredHeading">精选文章</h2>
+          <div class="article-grid">
+            <article class="article-card" data-open-post="melody" tabindex="0" role="button" aria-label="阅读精选文章：旋律">
+              <div class="article-card-media">
+                <img
+                  src="http://192.168.20.5:9000/wagtailexample-media/images/PingMuJieTu_2025-04-01_094111.2e16d0ba.fill-320x240.png"
+                  alt="精选文章《旋律》封面"
+                  width="320"
+                  height="240"
+                  data-fallback-label="旋律"
+                />
+              </div>
+              <div class="article-card-body">
+                <p class="article-meta tabular">2025-04-01 · 巴金、鲁迅</p>
+                <h3 class="article-card-title">旋律</h3>
+                <p class="article-card-excerpt">一系列按照一定节奏和音高排列的音符，构成音乐的“线条”。</p>
+                <span class="read-link">查看文章 →</span>
+              </div>
+            </article>
+
+            <article class="article-card" data-open-post="rhythm" tabindex="0" role="button" aria-label="阅读精选文章：节奏">
+              <div class="article-card-media">
+                <img
+                  src="http://192.168.20.5:9000/wagtailexample-media/images/PingMuJieTu_2025-04-01_101831.2e16d0ba.fill-320x240.png"
+                  alt="精选文章《节奏》封面"
+                  width="320"
+                  height="240"
+                  data-fallback-label="节奏"
+                />
+              </div>
+              <div class="article-card-body">
+                <p class="article-meta tabular">2025-03-31 · 巴金</p>
+                <h3 class="article-card-title">节奏</h3>
+                <p class="article-card-excerpt">组织时间的方式，也是表达音乐情感与律动感的关键所在。</p>
+                <span class="read-link">查看文章 →</span>
+              </div>
+            </article>
+
+            <article class="article-card" data-open-post="harmony" tabindex="0" role="button" aria-label="阅读精选文章：和声">
+              <div class="article-card-media">
+                <img
+                  src="http://192.168.20.5:9000/wagtailexample-media/images/PingMuJieTu_2025-03-30_233710.width-800.png"
+                  alt="精选文章《和声》封面"
+                  width="800"
+                  height="520"
+                  data-fallback-label="和声"
+                />
+              </div>
+              <div class="article-card-body">
+                <p class="article-meta tabular">2025-04-01</p>
+                <h3 class="article-card-title">和声</h3>
+                <p class="article-card-excerpt">两个或多个音符同时发声时产生的音响效果，赋予音乐色彩与深度。</p>
+                <span class="read-link">查看文章 →</span>
+              </div>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <!-- 5. 联系表单 (contact) -->
+      <section class="view-panel" data-view="contact" aria-label="联系页面">
+        <div class="contact-shell">
+          <div class="section-header">
+            <h1 class="page-title">blog精彩内容</h1>
+            <p class="page-lead">如果你对文章主题有进一步的想法、希望推荐选题或交流 Wagtail 开发实践，欢迎填写下方表单与我们联系。</p>
+          </div>
+
+          <div class="reading-surface">
+            <form id="contactForm" novalidate>
+              <div class="form-field">
+                <label class="form-label" for="fieldLiuyang">刘洋</label>
+                <p class="form-helptext" id="helpLiuyang">请填写您的姓名或希望交流的「blog精彩内容」关键词（必填）。</p>
+                <input
+                  class="form-input"
+                  id="fieldLiuyang"
+                  name="liuyang"
+                  type="text"
+                  required
+                  aria-describedby="helpLiuyang errLiuyang"
+                  placeholder="例如：刘洋 / 想了解更多音乐理论文章"
+                />
+                <p class="form-error" id="errLiuyang" role="alert">请填写「刘洋」字段内容。</p>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="fieldEmail">电子邮箱</label>
+                <p class="form-helptext" id="helpEmail">仅用于回复您的来信，不会公开或用于其他用途。</p>
+                <input
+                  class="form-input"
+                  id="fieldEmail"
+                  name="email"
+                  type="email"
+                  required
+                  aria-describedby="helpEmail errEmail"
+                  placeholder="name@example.com"
+                />
+                <p class="form-error" id="errEmail" role="alert">请输入有效的电子邮箱地址。</p>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="fieldMessage">留言内容</label>
+                <p class="form-helptext" id="helpMessage">可以分享您对科技、云计算或音乐专栏的建议。</p>
+                <textarea
+                  class="form-textarea"
+                  id="fieldMessage"
+                  name="message"
+                  rows="4"
+                  required
+                  aria-describedby="helpMessage errMessage"
+                  placeholder="写下您想说的话..."
+                ></textarea>
+                <p class="form-error" id="errMessage" role="alert">请填写至少 4 个字的留言内容。</p>
+              </div>
+
+              <button type="submit" class="btn-primary">提交留言</button>
+            </form>
+
+            <div id="contactLanding" class="landing-box" hidden>
+              <h2 class="landing-title">感谢您的来信</h2>
+              <p class="page-lead">您的留言已记录（<code>form_page_landing</code> 模拟提交成功）。我们会在整理阅读后尽快回复。</p>
+              <div class="landing-summary" id="landingSummary"></div>
+              <button type="button" class="btn-secondary" id="resetContactBtn">再次填写</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. 站内搜索 (search) -->
+      <section class="view-panel" data-view="search" aria-label="站内搜索">
+        <div class="search-shell">
+          <div class="section-header">
+            <h1 class="page-title">站内搜索</h1>
+            <p class="page-lead">输入关键词即时检索 Tech Decode 的文章、作者、标签与作品集记录。</p>
+          </div>
+
+          <div class="search-bar-wrap">
+            <label for="searchInput" class="sr-only">搜索关键词</label>
+            <input
+              type="search"
+              id="searchInput"
+              class="search-input"
+              placeholder="输入关键词，例如：音乐、旋律、节奏、和声、AWS、Wagtail"
+              autocomplete="off"
+            />
+            <button type="button" class="btn-secondary" id="clearSearchBtn">清空</button>
+          </div>
+
+          <div class="search-suggestions" aria-label="常用搜索词">
+            <span class="aux-text">快速检索：</span>
+            <button type="button" class="tag-link-btn" data-quick-search="音乐">音乐</button>
+            <button type="button" class="tag-link-btn" data-quick-search="旋律">旋律</button>
+            <button type="button" class="tag-link-btn" data-quick-search="节奏">节奏</button>
+            <button type="button" class="tag-link-btn" data-quick-search="和声">和声</button>
+            <button type="button" class="tag-link-btn" data-quick-search="AWS">AWS</button>
+            <button type="button" class="tag-link-btn" data-quick-search="Wagtail">Wagtail</button>
+          </div>
+
+          <p class="search-status tabular" id="searchStatus" aria-live="polite"></p>
+          <div class="search-results" id="searchResults"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Built with Wagtail</strong>
+        <span class="footer-note">这是base目录下，网页页脚的内容</span>
+      </div>
+      <div class="footer-links" aria-label="社交链接">
+        <span>Follow me on:</span>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://mastodon.social" target="_blank" rel="noopener noreferrer">Mastodon</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" hidden>
+    <div class="lightbox-dialog">
+      <div class="lightbox-top">
+        <span class="lightbox-counter tabular" id="lightboxCounter">1 / 2</span>
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="关闭大图预览">×</button>
+      </div>
+      <figure class="lightbox-figure">
+        <img id="lightboxImg" src="" alt="" />
+      </figure>
+      <div class="lightbox-bottom">
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+        <div class="lightbox-controls">
+          <button type="button" class="btn-secondary" id="lightboxPrev" aria-label="上一张图片">← 上一张</button>
+          <button type="button" class="btn-secondary" id="lightboxNext" aria-label="下一张图片">下一张 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // 1. Image fallback SVG generator (botanical forest aesthetic)
+      function createFallbackSvg(label) {
+        var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        var bg = isDark ? "#14241F" : "#E7EEE8";
+        var fg = isDark ? "#4FD1A5" : "#1B5E4A";
+        var ink = isDark ? "#ECF3EE" : "#14231E";
+        var text = (label || "Tech Decode").replace(/[<>&"']/g, "");
+        var svg =
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">' +
+          '<rect width="640" height="420" fill="' + bg + '"/>' +
+          '<circle cx="510" cy="96" r="88" fill="' + fg + '" fill-opacity="0.10"/>' +
+          '<path d="M0 320 Q 180 230 350 300 T 640 270 L 640 420 L 0 420 Z" fill="' + fg + '" fill-opacity="0.14"/>' +
+          '<path d="M90 300 C 160 210, 260 210, 330 285" stroke="' + fg + '" stroke-width="2.5" fill="none" stroke-opacity="0.55"/>' +
+          '<text x="320" y="210" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="600" fill="' + ink + '">' + text + '</text>' +
+          '<text x="320" y="242" text-anchor="middle" font-family="sans-serif" font-size="14" fill="' + fg + '">Tech Decode · 深林雅集</text>' +
+          '</svg>';
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+      }
+
+      function bindImageFallbacks(root) {
+        var imgs = (root || document).querySelectorAll("img");
+        imgs.forEach(function (img) {
+          if (img.dataset.fallbackBound === "true") return;
+          img.dataset.fallbackBound = "true";
+          img.addEventListener("error", function onImgError() {
+            if (img.dataset.fallbackApplied === "true") return;
+            img.dataset.fallbackApplied = "true";
+            var label = img.getAttribute("data-fallback-label") || img.getAttribute("alt") || "Tech Decode";
+            img.src = createFallbackSvg(label);
+          });
+        });
+      }
+
+      // 2. Real article dataset for Post view & Search view
+      var POSTS = {
+        melody: {
+          id: "melody",
+          title: "旋律",
+          date: "2025年4月1日",
+          authors: [
+            {
+              name: "巴金",
+              avatar: "http://192.168.20.5:9000/wagtailexample-media/images/PingMuJieTu_2025-03-30_224543.2e16d0ba.fill-40x60.png"
+            },
+            {
+              name: "鲁迅",
+              avatar: "http://192.168.20.5:9000/wagtailexample-media/images/PingMuJieTu_2025-03-30_224220.2e16d0ba.fill-40x60.png"
+            }
+          ],
+          intro: "一系列按照一定节奏和音高排列的音符，构成音乐的“线条”。",
+          paragraphs: [
+            { heading: "音符的序列", text: "旋律并不是孤立音高的偶然堆叠，而是一连串按时间先后展开的音符序列。每一个音的音高、时值与间隔共同决定了听觉上的行进方向，使声音拥有了流动的轨迹。" },
+            { heading: "组织性", text: "杂乱无章的音响难以形成美感。旋律通过音阶、调式与重复变奏等规则建立内部秩序，让听众在未知的变化中依然感受到清晰的脉络。" },
+            { heading: "意义", text: "正如语言通过词句传递情绪，旋律依靠音程跨度与级进跳进表达欢愉、克制、期盼或沉思，是一首作品最直接的情感与意义载体。" },
+            { heading: "可识别性", text: "一段优秀的旋律往往具有鲜明的动机特征，哪怕剥离复杂的编曲与伴奏，仅凭清唱或单乐器演奏，人们也能立刻辨认出它的主题。" },
+            { heading: "乐句", text: "旋律像散文一样存在停顿与呼吸。几个小节构成一个乐句，彼此呼应问答，让音乐在张弛有度中自然推进。" },
+            { heading: "高潮", text: "随着情绪累积，旋律通常会在音域最高点或张力最强的拍点迎来高潮，随后逐步回落归于安定，完成听觉上的戏剧弧线。" },
+            { heading: "轮廓", text: "如果把音高随时间变化的轨迹连成一条曲线，便得到了旋律的轮廓——上行带来昂扬与期待，下行传递释然与沉淀，波浪起伏则赋予乐曲丰沛的呼吸感。" }
+          ],
+          gallery: [
+            {
+              src: "http://192.168.20.5:9000/wagtailexample-media/images/PingMuJieTu_2025-04-01_094111.2e16d0ba.fill-320x240.png",
+              caption: "旋律1"
+            },
+            {
+              src: "http://192.168.20.5:9000/wagtailexample-media/images/PingMuJieTu_2025-04-01_094120.2e16d0ba.fill-320x240.png",
+              caption: "旋律2"
+            }
+          ],
+          tags: ["旋律", "节拍", "音乐理论"]
+        },
+        rhythm: {
+          id: "rhythm",
+          title: "节奏",
+          date: "2025年3月31日",
+          authors: [
+            {
+              name: "巴金",
+              avatar: "http://192.168.20.5:9000/wagtailexample-media/images/PingMuJieTu_2025-03-30_224543.2e16d0ba.fill-40x60.png"
+            }
+          ],
+          intro: "在音乐中，节奏不仅仅是“有规律的节拍”，它是一个复杂而多维的概念，是音乐组织时间的方式，也是表达音乐情感和创造律动感的关键。",
+          paragraphs: [
+            { heading: "时间的结构化表达", text: "节奏通过长短不同的音符与休止符，把连续流逝的时间切分为可感知的脉冲与层次，让听众在身体和心理层面产生同步的期待。" },
+            { heading: "节拍与重音", text: "稳定的拍点为音乐建立骨架，而强拍与弱拍的交替、切分音的巧妙错位，则打破单调，带来鲜活的摇摆与推进感。" },
+            { heading: "律动与情绪张力", text: "紧凑的节奏催生紧迫与活力，舒缓而留白的时值营造沉静氛围。节奏变化往往比音高更早触动人的直觉反应。" }
+          ],
+          gallery: [
+            {
+              src: "http://192.168.20.5:9000/wagtailexample-media/images/PingMuJieTu_2025-04-01_101831.2e16d0ba.fill-320x240.png",
+              caption: "节奏图解"
+            }
+          ],
+          tags: ["节拍", "音乐理论"]
+        },
+        harmony: {
+          id: "harmony",
+          title: "和声",
+          date: "2025年4月1日",
+          authors: [],
+          intro: "和声是指两个或多个音符同时发声时，产生的音响效果，赋予音乐色彩、深度和情感。",
+          paragraphs: [
+            { heading: "纵向的音响空间", text: "如果说旋律是横向延展的线条，和声便是垂直叠加的色彩层。多个声部的同时共鸣让单薄的线条立刻拥有立体感与空间厚度。" },
+            { heading: "协和与不协和的流动", text: "和声的魅力在于张力的建立与解决：稳定的主和弦带来归属感，经过属和弦或延伸音的短暂摩擦与悬念，最终回归平衡。" },
+            { heading: "为旋律赋予语境", text: "同一段旋律在不同的和声进行下，可以呈现温暖、忧郁、开阔或神秘等截然不同的气质。" }
+          ],
+          gallery: [
+            {
+              src: "http://192.168.20.5:9000/wagtailexample-media/images/PingMuJieTu_2025-03-30_233710.width-800.png",
+              caption: "和声结构示意图"
+            }
+          ],
+          tags: ["音乐理论", "旋律"]
+        }
+      };
+
+      var SEARCH_INDEX = [
+        {
+          title: "云计算入门：什么是AWS，它如何改变了世界？",
+          kind: "首页文章",
+          view: "home",
+          keywords: "云计算 AWS 亚马逊云科技 EC2 S3 RDS Lambda 架构 Tech Decode",
+          snippet: "深入浅出介绍云计算的按需取用、弹性伸缩与按量付费机制，以及 AWS 如何降低创业门槛并改变现代互联网基础设施。"
+        },
+        {
+          title: "音乐（专栏导览）",
+          kind: "博客专栏",
+          view: "blog",
+          keywords: "音乐 专栏 旋律 节奏 和声 音色 结构 巴金 鲁迅",
+          snippet: "探讨旋律、节奏、和声、音色与结构五大基础要素，汇集《旋律》《节奏》《和声》系列文章。"
+        },
+        {
+          title: "旋律",
+          kind: "音乐文章 · 2025-04-01",
+          view: "post",
+          postId: "melody",
+          keywords: "旋律 音符的序列 组织性 意义 可识别性 乐句 高潮 轮廓 巴金 鲁迅 节拍 音乐理论",
+          snippet: "一系列按照一定节奏和音高排列的音符，构成音乐的“线条”。涵盖音符序列、组织性、意义、可识别性、乐句、高潮与轮廓。"
+        },
+        {
+          title: "节奏",
+          kind: "音乐文章 · 2025-03-31",
+          view: "post",
+          postId: "rhythm",
+          keywords: "节奏 节拍 律动 时间 巴金 音乐理论",
+          snippet: "在音乐中，节奏不仅仅是“有规律的节拍”，它是音乐组织时间的方式，也是表达音乐情感和创造律动感的关键。"
+        },
+        {
+          title: "和声",
+          kind: "音乐文章 · 2025-04-01",
+          view: "post",
+          postId: "harmony",
+          keywords: "和声 音符 音响 色彩 深度 情感 音乐理论",
+          snippet: "和声是指两个或多个音符同时发声时，产生的音响效果，赋予音乐色彩、深度和情感。"
+        },
+        {
+          title: "Wagtail Developer — 作品集与履历",
+          kind: "作品集",
+          view: "portfolio",
+          keywords: "Wagtail Developer Birdwatchers Inc United Kingdom Django Python StreamField 作品集 技能",
+          snippet: "Wagtail developer at Birdwatchers Inc (United Kingdom, Jan 2022 – Nov 2023)，展示核心工程技能与精选文章。"
+        },
+        {
+          title: "blog精彩内容 — 联系与交流",
+          kind: "联系表单",
+          view: "contact",
+          keywords: "blog精彩内容 联系 表单 刘洋 留言 反馈",
+          snippet: "包含真实字段「刘洋」与帮助提示，支持客户端校验与提交后感谢页面预览。"
+        }
+      ];
+
+      // State
+      var currentGallery = [];
+      var lightboxIndex = 0;
+      var lastFocusedBeforeLightbox = null;
+
+      // Elements
+      var siteHeader = document.getElementById("siteHeader");
+      var viewPanels = document.querySelectorAll(".view-panel");
+      var navButtons = document.querySelectorAll("[data-view-target]");
+      var postContainer = document.getElementById("postContainer");
+      var themeToggle = document.getElementById("themeToggle");
+      var themeIcon = document.getElementById("themeIcon");
+      var themeLabel = document.getElementById("themeLabel");
+
+      var menuToggle = document.getElementById("menuToggle");
+      var mobileDrawer = document.getElementById("mobileDrawer");
+      var drawerBackdrop = document.getElementById("drawerBackdrop");
+      var drawerClose = document.getElementById("drawerClose");
+
+      var lightbox = document.getElementById("lightbox");
+      var lightboxImg = document.getElementById("lightboxImg");
+      var lightboxCaption = document.getElementById("lightboxCaption");
+      var lightboxCounter = document.getElementById("lightboxCounter");
+      var lightboxClose = document.getElementById("lightboxClose");
+      var lightboxPrev = document.getElementById("lightboxPrev");
+      var lightboxNext = document.getElementById("lightboxNext");
+
+      var searchInput = document.getElementById("searchInput");
+      var clearSearchBtn = document.getElementById("clearSearchBtn");
+      var searchStatus = document.getElementById("searchStatus");
+      var searchResults = document.getElementById("searchResults");
+
+      // 3. Render Post Detail View
+      function renderPost(postId) {
+        var post = POSTS[postId] || POSTS.melody;
+        currentGallery = post.gallery || [];
+
+        var authorsHtml = "";
+        if (post.authors && post.authors.length > 0) {
+          authorsHtml = '<div class="author-strip" aria-label="作者">';
+          post.authors.forEach(function (a) {
+            authorsHtml +=
+              '<span class="author-item">' +
+              '<img class="author-avatar" src="' + a.avatar + '" alt="' + a.name + '头像" width="40" height="60" data-fallback-label="' + a.name + '" />' +
+              '<span>' + a.name + '</span>' +
+              '</span>';
+          });
+          authorsHtml += "</div>";
+        }
+
+        var paragraphsHtml = "";
+        post.paragraphs.forEach(function (sec) {
+          paragraphsHtml += "<h3>" + sec.heading + "</h3><p>" + sec.text + "</p>";
+        });
+
+        var galleryHtml = "";
+        if (currentGallery.length > 0) {
+          galleryHtml = '<div class="post-gallery" aria-label="文章图集">';
+          currentGallery.forEach(function (item, idx) {
+            galleryHtml +=
+              '<figure class="gallery-item">' +
+              '<button type="button" class="gallery-trigger" data-gallery-index="' + idx + '" aria-label="放大查看：' + item.caption + '">' +
+              '<img src="' + item.src + '" alt="' + item.caption + '" width="320" height="240" data-fallback-label="' + item.caption + '" />' +
+              '</button>' +
+              '<figcaption class="gallery-caption">' + item.caption + '</figcaption>' +
+              '</figure>';
+          });
+          galleryHtml += "</div>";
+        }
+
+        var tagsHtml = '<div class="tag-links" aria-label="文章标签">';
+        tagsHtml += '<span class="aux-text">标签：</span>';
+        post.tags.forEach(function (tag) {
+          tagsHtml += '<button type="button" class="tag-link-btn" data-tag-search="' + tag + '">' + tag + '</button>';
+        });
+        tagsHtml += "</div>";
+
+        postContainer.innerHTML =
+          '<header class="post-header">' +
+          '<h1 class="page-title">' + post.title + '</h1>' +
+          '<div class="post-meta-row">' +
+          '<span class="aux-text tabular">发布日期：' + post.date + '</span>' +
+          authorsHtml +
+          '</div>' +
+          '</header>' +
+          '<div class="prose">' +
+          '<blockquote class="post-intro-quote">' + post.intro + '</blockquote>' +
+          paragraphsHtml +
+          galleryHtml +
+          '</div>' +
+          '<footer class="post-footer-nav">' +
+          tagsHtml +
+          '<button type="button" class="btn-secondary" data-go-view="blog">← 返回音乐专栏</button>' +
+          '</footer>';
+
+        bindImageFallbacks(postContainer);
+
+        postContainer.querySelectorAll("[data-gallery-index]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            openLightbox(Number(btn.getAttribute("data-gallery-index")), btn);
+          });
+        });
+
+        postContainer.querySelectorAll("[data-tag-search]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var q = btn.getAttribute("data-tag-search");
+            switchView("search");
+            searchInput.value = q;
+            renderSearch(q);
+          });
+        });
+
+        postContainer.querySelectorAll("[data-go-view]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            switchView(btn.getAttribute("data-go-view"));
+          });
+        });
+      }
+
+      // 4. View Switching
+      function switchView(viewName, options) {
+        var target = viewName || "home";
+        if (options && options.postId) {
+          renderPost(options.postId);
+        }
+
+        viewPanels.forEach(function (panel) {
+          var isMatch = panel.getAttribute("data-view") === target;
+          panel.classList.toggle("is-active", isMatch);
+        });
+
+        navButtons.forEach(function (btn) {
+          if (btn.getAttribute("data-view-target") === target) {
+            btn.setAttribute("aria-current", "page");
+          } else {
+            btn.removeAttribute("aria-current");
+          }
+        });
+
+        closeDrawer();
+        if (!options || !options.preserveScroll) {
+          window.scrollTo({ top: 0, behavior: "auto" });
+        }
+      }
+
+      navButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          switchView(btn.getAttribute("data-view-target"));
+        });
+      });
+
+      document.querySelectorAll("[data-go-view]").forEach(function (el) {
+        el.addEventListener("click", function (e) {
+          if (el.tagName === "A") e.preventDefault();
+          switchView(el.getAttribute("data-go-view"));
+        });
+      });
+
+      document.querySelectorAll("[data-open-post]").forEach(function (card) {
+        function openTargetPost() {
+          var postId = card.getAttribute("data-open-post");
+          switchView("post", { postId: postId });
+        }
+        card.addEventListener("click", openTargetPost);
+        card.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openTargetPost();
+          }
+        });
+      });
+
+      // 5. Sticky Header Glass Effect
+      function updateHeaderScroll() {
+        siteHeader.classList.toggle("is-scrolled", window.scrollY > 12);
+      }
+      window.addEventListener("scroll", updateHeaderScroll, { passive: true });
+      updateHeaderScroll();
+
+      // 6. Theme Toggle (Light / Dark)
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        if (theme === "dark") {
+          themeIcon.textContent = "☀";
+          themeLabel.textContent = "浅色";
+        } else {
+          themeIcon.textContent = "☾";
+          themeLabel.textContent = "深色";
+        }
+        document.querySelectorAll('img[data-fallback-applied="true"]').forEach(function (img) {
+          var label = img.getAttribute("data-fallback-label") || img.getAttribute("alt") || "Tech Decode";
+          img.src = createFallbackSvg(label);
+        });
+      }
+
+      themeToggle.addEventListener("click", function () {
+        var current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      // 7. Mobile Drawer
+      function openDrawer() {
+        drawerBackdrop.hidden = false;
+        requestAnimationFrame(function () {
+          drawerBackdrop.classList.add("is-open");
+          mobileDrawer.classList.add("is-open");
+        });
+        mobileDrawer.setAttribute("aria-hidden", "false");
+        menuToggle.setAttribute("aria-expanded", "true");
+        drawerClose.focus();
+      }
+
+      function closeDrawer() {
+        if (!mobileDrawer.classList.contains("is-open")) return;
+        drawerBackdrop.classList.remove("is-open");
+        mobileDrawer.classList.remove("is-open");
+        mobileDrawer.setAttribute("aria-hidden", "true");
+        menuToggle.setAttribute("aria-expanded", "false");
+        window.setTimeout(function () {
+          if (!mobileDrawer.classList.contains("is-open")) {
+            drawerBackdrop.hidden = true;
+          }
+        }, 220);
+      }
+
+      menuToggle.addEventListener("click", openDrawer);
+      drawerClose.addEventListener("click", closeDrawer);
+      drawerBackdrop.addEventListener("click", closeDrawer);
+
+      // 8. Lightbox Preview
+      function updateLightboxView() {
+        if (!currentGallery.length) return;
+        var item = currentGallery[lightboxIndex];
+        lightboxImg.removeAttribute("data-fallback-applied");
+        lightboxImg.removeAttribute("data-fallback-bound");
+        lightboxImg.setAttribute("data-fallback-label", item.caption);
+        lightboxImg.src = item.src;
+        lightboxImg.alt = item.caption;
+        bindImageFallbacks(lightbox);
+        lightboxCaption.textContent = item.caption;
+        lightboxCounter.textContent = (lightboxIndex + 1) + " / " + currentGallery.length;
+        var multi = currentGallery.length > 1;
+        lightboxPrev.disabled = !multi;
+        lightboxNext.disabled = !multi;
+      }
+
+      function openLightbox(index, triggerEl) {
+        if (!currentGallery.length) return;
+        lastFocusedBeforeLightbox = triggerEl || document.activeElement;
+        lightboxIndex = (index + currentGallery.length) % currentGallery.length;
+        updateLightboxView();
+        lightbox.hidden = false;
+        lightbox.classList.add("is-open");
+        lightboxClose.focus();
+      }
+
+      function closeLightbox() {
+        if (!lightbox.classList.contains("is-open")) return;
+        lightbox.classList.remove("is-open");
+        lightbox.hidden = true;
+        if (lastFocusedBeforeLightbox && typeof lastFocusedBeforeLightbox.focus === "function") {
+          lastFocusedBeforeLightbox.focus();
+        }
+      }
+
+      function stepLightbox(delta) {
+        if (currentGallery.length <= 1) return;
+        lightboxIndex = (lightboxIndex + delta + currentGallery.length) % currentGallery.length;
+        updateLightboxView();
+      }
+
+      lightboxClose.addEventListener("click", closeLightbox);
+      lightboxPrev.addEventListener("click", function () { stepLightbox(-1); });
+      lightboxNext.addEventListener("click", function () { stepLightbox(1); });
+      lightbox.addEventListener("click", function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          if (lightbox.classList.contains("is-open")) {
+            closeLightbox();
+          } else if (mobileDrawer.classList.contains("is-open")) {
+            closeDrawer();
+          }
+        } else if (lightbox.classList.contains("is-open")) {
+          if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            stepLightbox(-1);
+          } else if (e.key === "ArrowRight") {
+            e.preventDefault();
+            stepLightbox(1);
+          }
+        }
+      });
+
+      // 9. Contact Form Validation & Simulated Landing Page
+      var contactForm = document.getElementById("contactForm");
+      var contactLanding = document.getElementById("contactLanding");
+      var landingSummary = document.getElementById("landingSummary");
+      var resetContactBtn = document.getElementById("resetContactBtn");
+
+      var fieldLiuyang = document.getElementById("fieldLiuyang");
+      var fieldEmail = document.getElementById("fieldEmail");
+      var fieldMessage = document.getElementById("fieldMessage");
+
+      var errLiuyang = document.getElementById("errLiuyang");
+      var errEmail = document.getElementById("errEmail");
+      var errMessage = document.getElementById("errMessage");
+
+      function setFieldError(input, errEl, hasError) {
+        input.setAttribute("aria-invalid", hasError ? "true" : "false");
+        errEl.classList.toggle("is-visible", hasError);
+      }
+
+      function validateContactForm() {
+        var valid = true;
+        var firstInvalid = null;
+
+        var vName = fieldLiuyang.value.trim();
+        var badName = vName.length === 0;
+        setFieldError(fieldLiuyang, errLiuyang, badName);
+        if (badName) {
+          valid = false;
+          if (!firstInvalid) firstInvalid = fieldLiuyang;
+        }
+
+        var vEmail = fieldEmail.value.trim();
+        var badEmail = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(vEmail);
+        setFieldError(fieldEmail, errEmail, badEmail);
+        if (badEmail) {
+          valid = false;
+          if (!firstInvalid) firstInvalid = fieldEmail;
+        }
+
+        var vMsg = fieldMessage.value.trim();
+        var badMsg = vMsg.length < 4;
+        setFieldError(fieldMessage, errMessage, badMsg);
+        if (badMsg) {
+          valid = false;
+          if (!firstInvalid) firstInvalid = fieldMessage;
+        }
+
+        if (firstInvalid) firstInvalid.focus();
+        return valid;
+      }
+
+      [fieldLiuyang, fieldEmail, fieldMessage].forEach(function (inp) {
+        inp.addEventListener("input", function () {
+          if (inp.getAttribute("aria-invalid") === "true") {
+            validateContactForm();
+          }
+        });
+      });
+
+      contactForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!validateContactForm()) return;
+
+        landingSummary.innerHTML = "";
+        var rows = [
+          "刘洋：" + fieldLiuyang.value.trim(),
+          "电子邮箱：" + fieldEmail.value.trim(),
+          "留言内容：" + fieldMessage.value.trim()
+        ];
+        rows.forEach(function (line) {
+          var p = document.createElement("p");
+          p.style.margin = "0 0 6px";
+          p.textContent = line;
+          landingSummary.appendChild(p);
+        });
+
+        contactForm.hidden = true;
+        contactLanding.hidden = false;
+      });
+
+      resetContactBtn.addEventListener("click", function () {
+        contactForm.reset();
+        setFieldError(fieldLiuyang, errLiuyang, false);
+        setFieldError(fieldEmail, errEmail, false);
+        setFieldError(fieldMessage, errMessage, false);
+        contactLanding.hidden = true;
+        contactForm.hidden = false;
+        fieldLiuyang.focus();
+      });
+
+      // 10. Search Filtering
+      function renderSearch(query) {
+        var q = (query || "").trim().toLowerCase();
+        var matches = SEARCH_INDEX.filter(function (item) {
+          if (!q) return true;
+          var haystack = (item.title + " " + item.kind + " " + item.keywords + " " + item.snippet).toLowerCase();
+          return haystack.indexOf(q) !== -1;
+        });
+
+        if (!q) {
+          searchStatus.textContent = "显示全部 " + matches.length + " 项可检索内容（输入关键词即时过滤）";
+        } else {
+          searchStatus.textContent = "关键词「" + query.trim() + "」共找到 " + matches.length + " 条结果";
+        }
+
+        searchResults.innerHTML = "";
+        if (matches.length === 0) {
+          var empty = document.createElement("div");
+          empty.className = "reading-surface";
+          empty.innerHTML = '<p style="margin:0;">未找到与该关键词匹配的内容，请尝试搜索「音乐」「旋律」「节奏」「和声」「AWS」或「Wagtail」。</p>';
+          searchResults.appendChild(empty);
+          return;
+        }
+
+        matches.forEach(function (item) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "search-result-card";
+          btn.innerHTML =
+            '<p class="search-result-meta">' + item.kind + '</p>' +
+            '<h2 class="search-result-title">' + item.title + '</h2>' +
+            '<p class="search-result-snippet">' + item.snippet + '</p>';
+          btn.addEventListener("click", function () {
+            if (item.view === "post" && item.postId) {
+              switchView("post", { postId: item.postId });
+            } else {
+              switchView(item.view);
+            }
+          });
+          searchResults.appendChild(btn);
+        });
+      }
+
+      searchInput.addEventListener("input", function () {
+        renderSearch(searchInput.value);
+      });
+
+      clearSearchBtn.addEventListener("click", function () {
+        searchInput.value = "";
+        renderSearch("");
+        searchInput.focus();
+      });
+
+      document.querySelectorAll("[data-quick-search]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var q = btn.getAttribute("data-quick-search");
+          searchInput.value = q;
+          renderSearch(q);
+        });
+      });
+
+      // Init
+      bindImageFallbacks(document);
+      renderPost("melody");
+      renderSearch("");
+    })();
+  </script>
+</body>
+</html>

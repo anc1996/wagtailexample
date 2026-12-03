@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% load static wagtailcore_tags %}
+
+{% block body_class %}template-searchresults{% endblock %}
+
+{% block title %}站内搜索{% endblock %}
+
+{% block content %}
+<div class="container">
+    <section class="search-shell">
+        <header class="section-header">
+            <h1 class="page-title">站内搜索</h1>
+            <p class="page-lead">输入文章标题、主题或关键词，快速检索站点内的全部已发布内容。</p>
+        </header>
+
+        <form class="search-bar-wrap" action="{% url 'search' %}" method="get" role="search">
+            <label for="site-search-input" class="sr-only">搜索关键词</label>
+            <input id="site-search-input"
+                   class="search-input"
+                   type="search"
+                   name="query"
+                   placeholder="搜索：音乐、旋律、节奏、和声、AWS..."
+                   {% if search_query %}value="{{ search_query }}"{% endif %}
+                   autocomplete="off">
+            <button type="submit" class="btn-primary">搜索</button>
+        </form>
+
+        <div class="search-suggestions" aria-label="快捷关键词">
+            <span class="aux-text">常用词：</span>
+            <a class="tag-link-btn" href="{% url 'search' %}?query=%E9%9F%B3%E4%B9%90">音乐</a>
+            <a class="tag-link-btn" href="{% url 'search' %}?query=%E6%97%8B%E5%BE%8B">旋律</a>
+            <a class="tag-link-btn" href="{% url 'search' %}?query=%E8%8A%82%E5%A5%8F">节奏</a>
+            <a class="tag-link-btn" href="{% url 'search' %}?query=%E5%92%8C%E5%A3%B0">和声</a>
+            <a class="tag-link-btn" href="{% url 'search' %}?query=Wagtail">Wagtail</a>
+        </div>
+
+        {% if search_results %}
+            <p class="search-status tabular">
+                关于「{{ search_query }}」共找到 {{ search_results.paginator.count }} 条结果
+                {% if search_results.paginator.num_pages > 1 %}
+                    （第 {{ search_results.number }} / {{ search_results.paginator.num_pages }} 页）
+                {% endif %}
+            </p>
+
+            <ol class="search-results">
+                {% for result in search_results %}
+                    {% with specific_result=result.specific %}
+                        <li class="search-result-card">
+                            <h2 class="search-result-title">
+                                <a href="{% pageurl result %}">{{ result.title }}</a>
+                            </h2>
+                            <p class="search-result-meta tabular" data-decode-path>{{ result.url }}</p>
+                            {% if result.search_description %}
+                                <p class="search-result-snippet">{{ result.search_description }}</p>
+                            {% elif specific_result.intro %}
+                                <p class="search-result-snippet">{{ specific_result.intro|striptags|truncatechars:140 }}</p>
+                            {% elif specific_result.hero_text %}
+                                <p class="search-result-snippet">{{ specific_result.hero_text|truncatechars:140 }}</p>
+                            {% endif %}
+                        </li>
+                    {% endwith %}
+                {% endfor %}
+            </ol>
+
+            {% if search_results.paginator.num_pages > 1 %}
+                <nav class="pagination-bar" aria-label="搜索结果分页">
+                    {% if search_results.has_previous %}
+                        <a class="btn-secondary" href="{% url 'search' %}?query={{ search_query|urlencode }}&amp;page={{ search_results.previous_page_number }}">← 上一页</a>
+                    {% endif %}
+                    <span class="aux-text tabular">第 {{ search_results.number }} / {{ search_results.paginator.num_pages }} 页</span>
+                    {% if search_results.has_next %}
+                        <a class="btn-secondary" href="{% url 'search' %}?query={{ search_query|urlencode }}&amp;page={{ search_results.next_page_number }}">下一页 →</a>
+                    {% endif %}
+                </nav>
+            {% endif %}
+        {% elif search_query %}
+            <div class="reading-surface empty-state">
+                <p class="page-lead">未找到与「{{ search_query }}」相关的页面，请尝试更换其他关键词。</p>
+            </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

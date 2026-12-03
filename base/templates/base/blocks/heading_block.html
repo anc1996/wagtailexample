@@ -1,0 +1,7 @@
+{% if self.size == 'h3' %}
+    <h3 class="stream-heading stream-heading--h3">{{ self.heading_text }}</h3>
+{% elif self.size == 'h4' %}
+    <h4 class="stream-heading stream-heading--h4">{{ self.heading_text }}</h4>
+{% else %}
+    <h2 class="stream-heading stream-heading--h2">{{ self.heading_text }}</h2>
+{% endif %}

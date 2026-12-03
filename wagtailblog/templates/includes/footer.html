@@ -1,0 +1,31 @@
+{% load navigation_tags %}
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-meta">
+            <span class="footer-brand">
+                <span class="brand-mark brand-mark--sm" aria-hidden="true"></span>
+                Built with Wagtail
+            </span>
+            <div class="footer-note">
+                {% get_footer_text %}
+            </div>
+        </div>
+
+        {% with linkedin_url=settings.base.NavigationSettings.linkedin_url github_url=settings.base.NavigationSettings.github_url mastodon_url=settings.base.NavigationSettings.mastodon_url %}
+            {% if linkedin_url or github_url or mastodon_url %}
+                <nav class="footer-links" aria-label="社交链接">
+                    {% if github_url %}
+                        <a href="{{ github_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    {% endif %}
+                    {% if linkedin_url %}
+                        <a href="{{ linkedin_url }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    {% endif %}
+                    {% if mastodon_url %}
+                        <a href="{{ mastodon_url }}" target="_blank" rel="noopener noreferrer">Mastodon</a>
+                    {% endif %}
+                </nav>
+            {% endif %}
+        {% endwith %}
+    </div>
+</footer>

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags wagtailimages_tags static %}
+
+{% block body_class %}template-homepage{% endblock %}
+
+{% block content %}
+<div class="container">
+    <section class="hero-stage" aria-labelledby="home-hero-title">
+        <h1 class="page-title" id="home-hero-title">{{ page.title }}</h1>
+
+        {% if page.hero_text %}
+            <p class="page-lead">{{ page.hero_text }}</p>
+        {% endif %}
+
+        {% if page.hero_cta_link %}
+            <div class="hero-actions">
+                <a class="btn-primary" href="{% pageurl page.hero_cta_link %}">
+                    <span>{% firstof page.hero_cta page.hero_cta_link.title %}</span>
+                    <span aria-hidden="true">→</span>
+                </a>
+            </div>
+        {% endif %}
+
+        {% if page.image %}
+            <figure class="hero-canvas">
+                {% image page.image fill-960x640 loading="eager" %}
+            </figure>
+        {% endif %}
+    </section>
+
+    {% if page.body %}
+        <article class="reading-surface home-article">
+            <div class="prose richtext-content">
+                {{ page.body|richtext }}
+            </div>
+        </article>
+    {% endif %}
+</div>
+{% endblock %}

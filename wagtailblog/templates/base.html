@@ -1,0 +1,92 @@
+{% load static wagtailcore_tags %}
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="utf-8" />
+        <title>
+            {% block title %}
+            {% if page.seo_title %}{{ page.seo_title }}{% else %}{{ page.title }}{% endif %}
+            {% endblock %}
+            {% block title_suffix %}
+            {% wagtail_site as current_site %}
+            {% if current_site and current_site.site_name %}- {{ current_site.site_name }}{% endif %}
+            {% endblock %}
+        </title>
+        {% if page.search_description %}
+        <meta name="description" content="{{ page.search_description }}" />
+        {% endif %}
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        {# Force all links in the live preview panel to be opened in a new tab #}
+        {% if request.in_preview_panel %}
+        <base target="_blank">
+        {% endif %}
+
+        {# 添加支持的配色方案: #}
+        <meta name="color-scheme" content="light dark">
+
+        {# 使用内联 SVG 添加网站图标: #}
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%2210%22 fill=%22%231B5E4A%22/><circle cx=%2216%22 cy=%2216%22 r=%226%22 fill=%22%23F3F6F3%22/></svg>"/>
+
+        {# 首屏防闪烁主题初始化（尊重本地记忆与系统 prefers-color-scheme） #}
+        <script>
+            (function () {
+                try {
+                    var stored = localStorage.getItem("td-theme");
+                    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                    var theme = stored === "dark" || stored === "light" ? stored : (prefersDark ? "dark" : "light");
+                    document.documentElement.setAttribute("data-theme", theme);
+                } catch (e) {}
+            })();
+        </script>
+
+        {# Global stylesheets #}
+        <link rel="stylesheet" type="text/css" href="{% static 'css/wagtailblog.css' %}">
+
+        {% block extra_css %}
+        {# Override this in templates to add extra stylesheets #}
+        {% endblock %}
+    </head>
+
+    <body class="{% block body_class %}{% endblock %}">
+
+        {# 将页头模板添加到基本模板: #}
+        {% include "includes/header.html" %}
+
+        {# 将块内容包装在 <main> HTML5 标记中: #}
+        <main id="main" class="site-main" tabindex="-1">
+            {% block content %}{% endblock %}
+        </main>
+
+        {# 将此添加到footer文件中:包含链接内容 #}
+        {% include "includes/footer.html" %}
+
+        {# 全局图片灯箱弹窗（由 wagtailblog.js 按需激活） #}
+        <div class="lightbox" id="atelier-lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="图片预览">
+            <div class="lightbox-dialog">
+                <div class="lightbox-top">
+                    <span class="lightbox-counter tabular" id="lightbox-counter">1 / 1</span>
+                    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="关闭预览">×</button>
+                </div>
+                <figure class="lightbox-figure">
+                    <img id="lightbox-image" src="" alt="" />
+                </figure>
+                <div class="lightbox-bottom">
+                    <p class="lightbox-caption" id="lightbox-caption"></p>
+                    <div class="lightbox-controls">
+                        <button type="button" class="btn-secondary" id="lightbox-prev" aria-label="上一张">← 上一张</button>
+                        <button type="button" class="btn-secondary" id="lightbox-next" aria-label="下一张">下一张 →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {# Global javascript #}
+        <script type="text/javascript" src="{% static 'js/wagtailblog.js' %}"></script>
+
+        {% block extra_js %}
+        {# Override this in templates to add extra javascript #}
+        {% endblock %}
+    </body>
+</html>

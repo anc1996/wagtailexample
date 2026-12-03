@@ -1,0 +1,42 @@
+{% load wagtailcore_tags wagtailimages_tags %}
+<section class="portfolio-section">
+    <div class="portfolio-section-head">
+        <h2 class="portfolio-section-title">{{ self.heading }}</h2>
+        {% if self.text %}
+            <div class="prose-intro richtext-content">{{ self.text|richtext }}</div>
+        {% endif %}
+    </div>
+
+    <div class="article-grid">
+        {% for post in self.posts %}
+            {% with post=post.specific %}
+                <article class="article-card">
+                    {% with post.main_image as main_image %}
+                        {% if main_image %}
+                            <a class="article-card-media" href="{% pageurl post %}" tabindex="-1" aria-hidden="true">
+                                {% image main_image fill-640x480 loading="lazy" %}
+                            </a>
+                        {% endif %}
+                    {% endwith %}
+                    <div class="article-card-body">
+                        {% if post.date %}
+                            <p class="article-meta tabular">
+                                <time datetime="{{ post.date|date:'Y-m-d' }}">{{ post.date|date:"Y-m-d" }}</time>
+                            </p>
+                        {% endif %}
+                        <h3 class="article-card-title">
+                            <a href="{% pageurl post %}">{{ post.title }}</a>
+                        </h3>
+                        {% if post.intro %}
+                            <p class="article-card-excerpt">{{ post.intro }}</p>
+                        {% endif %}
+                        <a class="read-link" href="{% pageurl post %}">
+                            <span>阅读全文</span>
+                            <span aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                </article>
+            {% endwith %}
+        {% endfor %}
+    </div>
+</section>
